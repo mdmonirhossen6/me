@@ -1823,27 +1823,29 @@
                 <textarea class="form-textarea" id="briefMessage" name="message" placeholder="Share a few lines about your idea, stack, or goals..." required></textarea>
               </div>
 
+              <!-- Silent spam honeypot -->
+              <input type="text" id="briefWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
+
               <div class="form-error" id="briefError" role="alert"></div>
 
-              <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">
-                <span>Send brief →</span>
+              <button type="submit" id="briefSubmitBtn" class="btn-primary" style="width: 100%; margin-top: 6px;">
+                <span id="briefSubmitLabel">Send brief →</span>
               </button>
 
               <p class="brief-notice">
-                <strong>Note:</strong> This interactive form is currently a front-end preview and is not connected to a live inbox yet. To reach me right away, copy <strong>hello@monirhossen.tech</strong> or use the email button after submitting.
+                Sent directly to <strong>hello@monirhossen.tech</strong> via Cloudflare Email Service — no email app required.
               </p>
             </form>
           </div>
 
           <div class="brief-success" id="briefSuccess" aria-live="polite">
-            <span class="mono-label" style="color: var(--accent-ink);">BRIEF PREPARED</span>
-            <h3>Thanks — your brief is ready.</h3>
+            <span class="mono-label" style="color: var(--accent-ink);">BRIEF DELIVERED ✓</span>
+            <h3>Thanks — your brief is in my inbox.</h3>
             <p id="briefSuccessText">
-              This form isn't wired to a backend inbox yet, so your message stayed safely in your browser. Click below to open it in your email app or copy hello@monirhossen.tech directly.
+              Your message was delivered directly to hello@monirhossen.tech. I'll reply within 24 hours.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a id="briefMailtoBtn" class="btn-primary" href="mailto:hello@monirhossen.tech">Open in Email App ↗</a>
-              <button type="button" class="btn-secondary" id="briefResetBtn">Write another</button>
+              <button type="button" class="btn-primary" id="briefResetBtn">Send another brief</button>
             </div>
           </div>
         </div>
@@ -3899,17 +3901,25 @@ const EMBEDDED_ASSETS = {"prostuti_banner":"data:image/jpeg;base64,/9j/4AAQSkZJR
         });
       });
 
-      // Brief form validation & confirmation
+      // Brief form live submission via Cloudflare Worker (/api/contact)
       const form = document.getElementById('briefForm');
       const formWrap = document.getElementById('briefFormWrap');
       const successBox = document.getElementById('briefSuccess');
+      const successText = document.getElementById('briefSuccessText');
       const errEl = document.getElementById('briefError');
+      const submitBtn = document.getElementById('briefSubmitBtn');
+      const submitLabel = document.getElementById('briefSubmitLabel');
 
-      form.addEventListener('submit', (e) => {
+      const CONTACT_API_URL = (location.hostname === 'monirhossen.tech' || location.hostname === 'www.monirhossen.tech')
+        ? '/api/contact'
+        : 'https://monirhossen-contact.md01610988605.workers.dev';
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('briefName').value.trim();
         const email = document.getElementById('briefEmail').value.trim();
         const message = document.getElementById('briefMessage').value.trim();
+        const website = document.getElementById('briefWebsite')?.value || '';
         const selectedNeeds = Array.from(document.querySelectorAll('#needChips .need-chip.is-selected'))
           .map(c => c.dataset.need);
 
@@ -3930,12 +3940,34 @@ const EMBEDDED_ASSETS = {"prostuti_banner":"data:image/jpeg;base64,/9j/4AAQSkZJR
         }
 
         errEl.textContent = '';
-        const subject = encodeURIComponent(`Project Brief from ${name} — ${selectedNeeds.join(', ') || 'General'}`);
-        const body = encodeURIComponent(`Hi Monir,\n\nName: ${name}\nEmail: ${email}\nLooking for: ${selectedNeeds.join(', ') || 'General'}\n\n${message}`);
-        document.getElementById('briefMailtoBtn').href = `mailto:hello@monirhossen.tech?subject=${subject}&body=${body}`;
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sending brief...';
 
-        formWrap.style.display = 'none';
-        successBox.classList.add('is-visible');
+        try {
+          const res = await fetch(CONTACT_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, needs: selectedNeeds, message, website })
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Could not send brief right now.');
+          }
+
+          if (successText) {
+            successText.textContent = `Got it, ${name} — your brief was delivered straight to hello@monirhossen.tech. I'll reply to ${email} within 24 hours.`;
+          }
+          formWrap.style.display = 'none';
+          successBox.classList.add('is-visible');
+        } catch (err) {
+          errEl.textContent = (err && err.message)
+            ? `${err.message} You can also email hello@monirhossen.tech directly.`
+            : 'Could not reach the mail server right now. Please email hello@monirhossen.tech directly.';
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send brief →';
+        }
       });
 
       document.getElementById('briefResetBtn').addEventListener('click', () => {

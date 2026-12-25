@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monirhossen-contact",
+  "main": "contact-worker.js",
+  "compatibility_date": "2026-12-25",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "hey.monir07@gmail.com"
+    }
+  ],
+  "routes": [
+    { "pattern": "monirhossen.tech/api/contact", "zone_name": "monirhossen.tech" },
+    { "pattern": "www.monirhossen.tech/api/contact", "zone_name": "monirhossen.tech" }
+  ]
+}
