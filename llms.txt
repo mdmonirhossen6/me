@@ -1,0 +1,45 @@
+# Monir Hossen — Official Portfolio
+
+> Official website of Monir Hossen (GitHub: mdmonirhossen6), a full-stack, mobile, offline fintech, and AI product builder.
+
+- Website: https://monirhossen.tech/
+- Email: hello@monirhossen.tech
+- GitHub: https://github.com/mdmonirhossen6
+
+## Flagship Shipped Projects
+
+1. **Prostuti** (EdTech Ecosystem — Flutter, Firebase, Supabase, Astro, Kotlin, Express)
+   - Website: https://prostuti.bd
+   - Google Play: https://play.google.com/store/apps/details?id=com.prostuti.bd
+   - Highlights: 683-commit Flutter exam & admission preparation app featuring 326+ chapters, timed negative-marking mock exams, real-time 1v1 & squad Battle Royale, 2D Pocket Book simulation labs, 24/7 AI Study Tutor, bilingual Astro web platform, and Kotlin SMS-to-Firestore payment verifier.
+
+2. **TakaFlow** (Offline-First Android Fintech — Kotlin, Jetpack Compose, Room + SQLCipher, ML Kit)
+   - Repository: https://github.com/mdmonirhossen6/TakaFlow
+   - Highlights: Offline MFS companion for bKash, Nagad, Rocket & Upay with AccessibilityService USSD automation, strict Zero-PIN handoff, offline Bangla QR (EMVCo TLV) scanner, encrypted SQLCipher ledger, and offline A4 PDF statements.
+
+3. **NoteSprint** (Browser-Based PDF Studio — Next.js, TypeScript, pdf-lib, pdfjs-dist)
+   - Live App: https://notesprintnow.vercel.app
+   - Highlights: 100% client-side bilingual PDF notes enhancer converting dark handwritten or scanned notes into crisp printable A4 sheets with zero server uploads.
+
+4. **CirkleFlix** (Local BDIX Media Streaming — Express, Vite, FFmpeg, Cinemeta API)
+   - Repository: https://github.com/mdmonirhossen6/cirkleflix
+   - Highlights: Netflix-style bilingual streaming interface for Circle FTP with IMDb ratings, on-the-fly FFmpeg multi-audio switching, and 1-click VLC resume handoff.
+
+5. **FreePDF** (Serverless Resource Archive — Next.js, GSAP, Gemini AI, grammY, Python)
+   - Repository: https://github.com/mdmonirhossen6/freepdf
+   - Highlights: Static searchable HSC & admission library indexing 1,153+ Telegram study documents with Gemini AI categorization and webhook sync.
+
+6. **Meridian Bay** (3D Open-World WebGL Sandbox — Next.js, Three.js, React Three Fiber, Rapier Physics)
+   - Repository: https://github.com/mdmonirhossen6/meridianbay
+   - Highlights: Browser-native 3D arcade driving sandbox with procedural city generation, Rapier rigid-body vehicle physics, and AI traffic.
+
+## Additional Shipped & Experimental Projects
+- **HSC Progress Tracker (Trackinger)** — https://trackinger.app (2,454 commits, React, Supabase, Capacitor, KaTeX)
+- **UniQuest** — Next.js + Supabase university admission calendar & AND/OR RuleNode eligibility engine
+- **T-Solver AI** — Gemini AI, TensorFlow.js, Tesseract OCR & 50+ interactive STEM modules
+- **Custom Models Antigravity Plugin** — MCP server & IDE app for external AI providers & live quota monitoring
+- **Bangla QR Amount Tool** — https://github.com/mdmonirhossen6/banglaqr (Zero-dependency offline EMV QRCPS QR generator)
+- **BDTTracker** — https://github.com/mdmonirhossen6/bdttracker (React 19 + Supabase personal finance analytics)
+- **DigiTools** — https://digitalproducts-seven.vercel.app (One-time-pricing software marketplace)
+- **Craftlyrobot API Gateway Core** — Rust, Axum, Tokio & Tower TOML reverse proxy
+- **PDF & Dev Utilities Suite** — PDF Watermark Studio v6 (Python), Blob Images to PDF (zero-dep JS), YouTube Focus MV3 extension, and 3D Remotion reels
